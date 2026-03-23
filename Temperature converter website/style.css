@@ -1,0 +1,36 @@
+function convertTemperature() {
+  let input = document.getElementById("tempInput").value;
+  let type = document.getElementById("conversionType").value;
+  let result = document.getElementById("result");
+
+  // VALIDATION
+  if (input === "" || isNaN(input)) {
+    result.innerText = "❌ Please enter a valid number!";
+    return;
+  }
+
+  let temp = parseFloat(input);
+  let output;
+
+  switch(type) {
+    case "cToF":
+      output = (temp * 9/5) + 32;
+      result.innerText = output.toFixed(2) + " °F";
+      break;
+
+    case "fToC":
+      output = (temp - 32) * 5/9;
+      result.innerText = output.toFixed(2) + " °C";
+      break;
+
+    case "cToK":
+      output = temp + 273.15;
+      result.innerText = output.toFixed(2) + " K";
+      break;
+
+    case "kToC":
+      output = temp - 273.15;
+      result.innerText = output.toFixed(2) + " °C";
+      break;
+  }
+}
